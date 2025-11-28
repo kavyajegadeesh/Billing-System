@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2 style="text-align: center;">Billing Page</h2>
+    <p><strong>Customer Email:</strong> {{ invoice.customer.email }}</p>
+    <h3>Bill Section</h3>
+    <table class="bill-table" border="1">
+        <tr>
+            <th>Product ID</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Purchase Price</th>
+            <th>Tax</th>
+            <th>Total</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.unit_price }}</td>
+            <td>{{ item.qty }}</td>
+            <td>{{ item.line_price }}</td>
+            <td>{{ item.tax }}</td>
+            <td>{{ item.line_price + item.tax }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+        <div style="text-align: right;">
+            <p><b>Total price without tax:</b> {{ invoice.total_price }}</p>
+            <p><b>Total tax payable:</b> {{ invoice.total_tax }}</p>
+            <p><b>Net price:</b> {{ invoice.net_price }}</p>
+            <p><b>Rounded down value:</b> {{ invoice.rounded_net_price }}</p>
+            <p><b>Balance payable to customer:</b> {{ invoice.balance }}</p></br></br>
+            <hr style="float: right; margin-right: 0;width:100%"></br></br>
+            <h3>Balance Denomination</h3>
+            <ul class="denomination-list">
+            {% for denom, count in balance_denoms.items() %}
+                <li>{{ denom }} : {{ count }}</li>
+            {% endfor %}
+            </ul>
+        </div>
+</div>
+<style>
+     .container {
+        width: 800px;
+        min-height: 500px;
+        margin: 20px auto;
+        padding: 20px;
+        border: 1px solid #ddd;
+        background-color: #f9f9f9;
+        box-sizing: border-box;
+    }
+    body {
+        background-color: #f2f2f2;
+    }
+    .bill-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .denomination-list {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+</style>
+
+{% endblock %}
